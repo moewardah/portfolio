@@ -1,0 +1,183 @@
+/* Scroll reveals in the title-screen grammar. Every hidden state below is
+   scoped to `.reveal-ready`, which only JavaScript adds. */
+
+:root {
+  --ease-arrive: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ── Section titles: the heading surfaces out of the dark, then its rule
+   draws outward from the diamond. ────────────────────────────────────── */
+
+.reveal-ready [data-reveal='heading'] h2 {
+  opacity: 0;
+  filter: blur(8px);
+  letter-spacing: 0.26em;
+  transition:
+    opacity 900ms var(--ease-arrive),
+    filter 1100ms var(--ease-arrive),
+    letter-spacing 1400ms var(--ease-arrive);
+}
+
+.reveal-ready [data-reveal='heading'].is-revealed h2 {
+  opacity: 1;
+  filter: blur(0);
+  letter-spacing: 0.12em;
+}
+
+.reveal-ready [data-reveal='heading'] .diamond {
+  opacity: 0;
+  transform: rotate(45deg) scale(0);
+  transition:
+    opacity 400ms ease 350ms,
+    transform 700ms var(--ease-arrive) 350ms;
+}
+
+.reveal-ready [data-reveal='heading'].is-revealed .diamond {
+  opacity: 1;
+  transform: rotate(45deg) scale(1);
+}
+
+.reveal-ready [data-reveal='heading'] .rule::before {
+  transform: scaleX(0);
+  transition: transform 1300ms var(--ease-arrive) 500ms;
+}
+
+.reveal-ready [data-reveal='heading'].is-revealed .rule::before {
+  transform: scaleX(1);
+}
+
+/* ── Content: a soft-edged wipe passes down the block, as if light moved
+   over it. The mask is 2.5× the block's height; sliding it from bottom to
+   top moves its feathered edge across the block. ──────────────────────── */
+
+.reveal-ready [data-reveal='ink'] {
+  -webkit-mask-image: linear-gradient(to bottom, #000 40%, transparent 60%);
+  mask-image: linear-gradient(to bottom, #000 40%, transparent 60%);
+  -webkit-mask-size: 100% 250%;
+  mask-size: 100% 250%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: 0 100%;
+  mask-position: 0 100%;
+  opacity: 0;
+  transition:
+    opacity 1000ms var(--ease-arrive),
+    -webkit-mask-position 1300ms var(--ease-arrive),
+    mask-position 1300ms var(--ease-arrive);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal-ready [data-reveal='ink'].is-revealed {
+  -webkit-mask-position: 0 0;
+  mask-position: 0 0;
+  opacity: 1;
+}
+
+/* ── Lists: each row's hairline draws left to right, then its words
+   settle in. Stagger is capped at six steps. ──────────────────────────── */
+
+.reveal-ready [data-reveal='list'] > * {
+  --step: calc(min(var(--i, 0), 6) * 80ms + var(--reveal-delay, 0ms));
+}
+
+/* The row stays put so its rule can draw; the words inside it arrive. */
+.reveal-ready [data-reveal='list'] > * > * {
+  opacity: 0;
+  transform: translateY(10px);
+  filter: blur(3px);
+  transition:
+    opacity 800ms var(--ease-arrive) calc(var(--step) + 200ms),
+    transform 900ms var(--ease-arrive) calc(var(--step) + 200ms),
+    filter 900ms var(--ease-arrive) calc(var(--step) + 200ms);
+}
+
+.reveal-ready [data-reveal='list'].is-revealed > * > * {
+  opacity: 1;
+  transform: none;
+  filter: blur(0);
+}
+
+.reveal-ready [data-reveal='list'] > *::before {
+  transform: scaleX(0);
+  transition: transform 1100ms var(--ease-arrive) var(--step);
+}
+
+.reveal-ready [data-reveal='list'].is-revealed > *::before {
+  transform: scaleX(1);
+}
+
+/* ── Footer: the closing rule draws, then the links and copyright. ────── */
+
+.reveal-ready [data-reveal='footer'] .footer__rule::before {
+  transform: scaleX(0);
+  transition: transform 1400ms var(--ease-arrive) 150ms;
+}
+
+.reveal-ready [data-reveal='footer'] .footer__rule .footer__diamond {
+  opacity: 0;
+  transform: rotate(45deg) scale(0);
+  transition:
+    opacity 400ms ease,
+    transform 700ms var(--ease-arrive);
+}
+
+.reveal-ready [data-reveal='footer'] .footer__contacts,
+.reveal-ready [data-reveal='footer'] .footer__copy {
+  opacity: 0;
+  transition: opacity 900ms var(--ease-arrive) 600ms;
+}
+
+.reveal-ready [data-reveal='footer'] .footer__copy {
+  transition-delay: 800ms;
+}
+
+.reveal-ready [data-reveal='footer'].is-revealed .footer__rule::before {
+  transform: scaleX(1);
+}
+
+.reveal-ready [data-reveal='footer'].is-revealed .footer__rule .footer__diamond {
+  opacity: 1;
+  transform: rotate(45deg) scale(1);
+}
+
+.reveal-ready [data-reveal='footer'].is-revealed .footer__contacts,
+.reveal-ready [data-reveal='footer'].is-revealed .footer__copy {
+  opacity: 1;
+}
+
+/* ── Reduced motion: no blur, wipe, travel or drawing; just a gentle fade. ── */
+
+.reveal-calm [data-reveal='heading'] h2 {
+  filter: none;
+  letter-spacing: 0.12em;
+  transition: opacity 500ms ease;
+}
+
+.reveal-calm [data-reveal='heading'] .diamond,
+.reveal-calm [data-reveal='footer'] .footer__rule .footer__diamond {
+  transform: rotate(45deg);
+}
+
+.reveal-calm [data-reveal] .rule::before,
+.reveal-calm [data-reveal='list'] > *::before,
+.reveal-calm [data-reveal='footer'] .footer__rule::before {
+  transform: none;
+  transition: none;
+}
+
+.reveal-calm [data-reveal='ink'] {
+  -webkit-mask-image: none;
+  mask-image: none;
+  opacity: 0;
+  transition: opacity 500ms ease var(--reveal-delay, 0ms);
+}
+
+.reveal-calm [data-reveal='ink'].is-revealed {
+  opacity: 1;
+}
+
+.reveal-calm [data-reveal='list'] > * > * {
+  transform: none;
+  filter: none;
+  transition: opacity 500ms ease;
+}

@@ -1,0 +1,45 @@
+.contact .section__inner {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+
+.contact__lead {
+  max-width: 36ch;
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: clamp(1.2rem, 2vw, 1.4rem);
+  line-height: 1.55;
+  color: var(--text);
+  text-wrap: balance;
+}
+
+.contact__email {
+  margin-top: 20px;
+  font-family: var(--font-body);
+  font-size: clamp(1.5rem, 4.6vw, 2.6rem);
+  font-style: italic;
+  color: var(--gold);
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-decoration-color: var(--gold-800);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 10px;
+  text-shadow: 0 2px 24px rgb(0 0 0 / 0.9);
+  transition:
+    color 300ms ease,
+    text-decoration-color 300ms ease;
+}
+
+.contact__email:hover {
+  color: var(--gold-100);
+  text-decoration-color: currentColor;
+}
+
+.contact__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 44px;
+}

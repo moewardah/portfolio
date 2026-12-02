@@ -1,0 +1,122 @@
+.diamond {
+  position: relative;
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border: 1px solid var(--gold-600);
+  background: var(--ink);
+  transform: rotate(45deg);
+}
+
+.diamond--small {
+  width: 4px;
+  height: 4px;
+  border-color: var(--gold-800);
+}
+
+.rule {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(100%, 560px);
+  height: 9px;
+}
+
+.rule::before {
+  content: '';
+  position: absolute;
+  inset: 50% 0 auto;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--gold-800) 25%, var(--gold-800) 75%, transparent);
+}
+
+.section-heading {
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+  margin-bottom: var(--heading-gap);
+  text-align: center;
+}
+
+.section-heading h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 4.4vw, 3rem);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+  text-shadow: 0 2px 24px rgb(0 0 0 / 0.9);
+}
+
+.icon {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: square;
+}
+
+/* Buttons: engraved capitals in a thin gold frame; the primary is solid gold. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 12px 26px;
+  border: 1px solid var(--gold-800);
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--gold);
+  background: rgb(6 5 5 / 0.4);
+  transition:
+    border-color 300ms ease,
+    background-color 300ms ease,
+    color 300ms ease;
+}
+
+.btn:hover {
+  border-color: var(--gold);
+  background-color: rgb(216 199 160 / 0.08);
+  color: var(--gold-100);
+}
+
+.btn--solid {
+  border-color: var(--gold);
+  background: var(--gold);
+  color: var(--ink);
+}
+
+.btn--solid:hover {
+  border-color: var(--gold-100);
+  background: var(--gold-100);
+  color: var(--ink);
+}
+
+/* Inline text link in gold with an offset underline. */
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--gold);
+  text-decoration: underline;
+  text-decoration-color: var(--gold-800);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+  transition:
+    color 300ms ease,
+    text-decoration-color 300ms ease;
+}
+
+.text-link:hover {
+  color: var(--gold-100);
+  text-decoration-color: currentColor;
+}

@@ -1,0 +1,226 @@
+.project {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(40px, 6vw, 88px);
+}
+
+.project__name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.4em;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 6vw, 4.25rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gold);
+  text-shadow: 0 2px 30px rgb(0 0 0 / 0.9);
+}
+
+/* The product's own wordmark face, as the app sets its name. */
+.project__latin {
+  font-family: 'Tajawal', sans-serif;
+  font-size: 1.1em;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* Measured from the fonts: at 0.68em the Arabic word's ink (shadda to the
+   tail of the meem) is centred on the ink of "Qayyim" once lifted 0.18em. */
+.project__arabic {
+  font-family: var(--font-arabic);
+  font-size: 0.68em;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0;
+  color: var(--gold-600);
+  transform: translateY(-0.18em);
+}
+
+.project__facts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  margin: 20px 0 0;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.project__summary {
+  margin: 28px 0 0;
+  font-family: var(--font-body);
+  font-size: clamp(1.15rem, 1.8vw, 1.3rem);
+  line-height: 1.55;
+  color: var(--text);
+  text-wrap: pretty;
+}
+
+.project__visit {
+  margin-top: 28px;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.project__highlights {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 clamp(28px, 4vw, 48px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.project__highlights li {
+  position: relative;
+  padding: 26px 0 30px;
+}
+
+/* The row's hairline, drawn as an element so it can be drawn in. */
+.project__highlights li::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: rgb(94 79 47 / 0.6);
+  transform-origin: left;
+}
+
+.project__highlights h4 {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.project__highlights p {
+  margin: 12px 0 0;
+  padding-left: 20px;
+  font-family: var(--font-body);
+  font-size: 1.08rem;
+  line-height: 1.55;
+  color: var(--text-dim);
+  text-wrap: pretty;
+}
+
+.project__stack {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 16px 32px;
+  padding-top: 32px;
+  border-top: 1px solid rgb(94 79 47 / 0.6);
+}
+
+.project__stack h4 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold-600);
+}
+
+.project__stack ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  color: var(--text);
+}
+
+.projects__more {
+  margin: var(--heading-gap) 0 0;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 899px) {
+  .project {
+    grid-template-columns: minmax(0, 1fr);
+    text-align: center;
+  }
+
+  /* Single column: everything centres on the page's axis, like the hero. */
+  .project__name,
+  .project__facts,
+  .project__highlights h4,
+  .project__stack,
+  .project__stack ul {
+    justify-content: center;
+  }
+
+  /* The facts wrap on a phone, and a separator left at a line's end reads as
+     a stray bullet, so they drop out and spacing alone separates the facts. */
+  .project__facts {
+    gap: 6px 22px;
+  }
+
+  .project__facts .diamond {
+    display: none;
+  }
+
+  .project__summary {
+    max-width: 46ch;
+    margin-inline: auto;
+    text-wrap: balance;
+  }
+
+  /* Centred text: the diamond takes its own line above the title, on the
+     same axis, so a wrapped title never leaves it stranded at one side. */
+  .project__highlights h4 {
+    display: block;
+    text-wrap: balance;
+  }
+
+  .project__highlights h4 .diamond {
+    display: block;
+    margin: 0 auto 14px;
+  }
+
+  .project__highlights p {
+    padding-left: 0;
+    text-wrap: balance;
+  }
+
+  .project__highlights li::before {
+    transform-origin: center;
+  }
+
+  .project__stack h4 {
+    flex-basis: 100%;
+  }
+}
+
+@media (max-width: 599px) {
+  .project__highlights {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

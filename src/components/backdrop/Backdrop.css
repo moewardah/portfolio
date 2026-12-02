@@ -1,0 +1,71 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--ink);
+}
+
+/* Slow-moving smoke, the dark haze the title floats in. */
+.backdrop__smoke {
+  position: absolute;
+  border-radius: 50%;
+  will-change: transform;
+  animation: smoke-drift 70s ease-in-out infinite alternate;
+}
+
+.backdrop__smoke--centre {
+  width: 90vmax;
+  height: 70vmax;
+  left: 12%;
+  top: -10%;
+  background: radial-gradient(closest-side, rgb(62 58 54 / 0.22), rgb(40 37 35 / 0.09) 55%, transparent);
+}
+
+.backdrop__smoke--ember {
+  width: 70vmax;
+  height: 70vmax;
+  left: -30vmax;
+  bottom: -35vmax;
+  background: radial-gradient(closest-side, rgb(110 14 26 / 0.22), rgb(60 6 14 / 0.1) 50%, transparent);
+  animation-duration: 90s;
+  animation-direction: alternate-reverse;
+}
+
+.backdrop__smoke--ash {
+  width: 60vmax;
+  height: 60vmax;
+  right: -25vmax;
+  top: -20vmax;
+  background: radial-gradient(closest-side, rgb(82 82 88 / 0.16), transparent);
+  animation-duration: 80s;
+}
+
+@keyframes smoke-drift {
+  from {
+    transform: translate3d(-3%, -2%, 0) scale(1) rotate(0deg);
+  }
+  to {
+    transform: translate3d(4%, 3%, 0) scale(1.12) rotate(8deg);
+  }
+}
+
+.backdrop__petals {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.backdrop__vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 85% 75% at 50% 42%, transparent 45%, rgb(0 0 0 / 0.78) 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .backdrop__smoke {
+    animation: none;
+  }
+}

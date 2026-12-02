@@ -1,0 +1,82 @@
+.footer {
+  --footer-pad: clamp(20px, 4vw, 56px);
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  gap: 40px;
+  padding: var(--section-gap) var(--footer-pad) 40px;
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  text-align: center;
+  /* Settle the scene into ink at the very bottom of the page. */
+  background: linear-gradient(to bottom, transparent, rgb(6 5 5 / 0.85) 55%);
+}
+
+/* The title-screen rule, with a cut diamond at its centre. */
+.footer__rule {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(100%, 720px);
+  height: 9px;
+}
+
+.footer__rule::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--gold-800) 25%, var(--gold-800) 75%, transparent);
+}
+
+.footer__diamond {
+  position: relative;
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border: 1px solid var(--gold-600);
+  background: var(--ink);
+  transform: rotate(45deg);
+}
+
+.footer__contacts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px 24px;
+}
+
+.footer__contacts .footer__diamond {
+  width: 4px;
+  height: 4px;
+  border-color: var(--gold-800);
+}
+
+.footer__link {
+  color: var(--gold);
+  text-decoration: none;
+  text-shadow: 0 1px 14px rgb(0 0 0 / 0.85);
+  transition: color 300ms ease;
+}
+
+.footer__link {
+  padding-block: 8px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+}
+
+.footer__link:hover {
+  color: var(--gold-100);
+}
+
+.footer__copy {
+  margin: 0;
+  color: var(--gold-600);
+  font-size: 0.7rem;
+  letter-spacing: 0.24em;
+}

@@ -1,0 +1,57 @@
+html,
+body {
+  width: 1200px;
+  height: 630px;
+  overflow: hidden;
+}
+
+.og {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  height: 630px;
+  padding: 0 80px;
+  text-align: center;
+}
+
+.og__name {
+  margin: 0 0 30px;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--gold-600);
+  text-shadow: 0 2px 24px rgb(0 0 0 / 0.95);
+}
+
+.og__role {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 56px;
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--gold);
+  text-shadow:
+    0 1px 0 rgb(255 240 205 / 0.25),
+    0 4px 40px rgb(0 0 0 / 0.9);
+}
+
+.og__rule {
+  width: 620px;
+  margin-top: 36px;
+}
+
+.og__pitch {
+  margin: 34px 0 0;
+  font-family: var(--font-body);
+  font-size: 32px;
+  line-height: 1.4;
+  color: var(--text);
+  text-shadow: 0 1px 18px rgb(0 0 0 / 0.95);
+}

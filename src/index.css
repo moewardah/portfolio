@@ -1,0 +1,105 @@
+@import '@fontsource-variable/cinzel';
+@import '@fontsource-variable/eb-garamond';
+@import '@fontsource-variable/eb-garamond/wght-italic.css';
+@import '@fontsource/amiri/arabic-400.css';
+@import '@fontsource/tajawal/latin-700.css';
+
+:root {
+  /* Ground */
+  --ink: #060505;
+
+  /* Aged gold, sampled from engraved title lettering */
+  --gold-100: #f1e6c8;
+  --gold: #d8c7a0;
+  --gold-600: #a8925f;
+  --gold-800: #5e4f2f;
+
+  /* Petals */
+  --petal-red: #b81d2e;
+  --petal-white: #f3eee6;
+
+  --font-display: 'Cinzel Variable', 'Cinzel', serif;
+  /* Cinzel has no lowercase, so running text is set in Garamond. */
+  --font-body: 'EB Garamond Variable', 'EB Garamond', Georgia, serif;
+  --font-arabic: 'Amiri', 'Traditional Arabic', serif;
+
+  --gutter: clamp(20px, 4vw, 56px);
+
+  /* Navbar height (matches Navbar.css). */
+  --nav-height: 84px;
+  /* One vertical rhythm for the whole page: the same space under the navbar,
+     between every section, and before the footer; and one space between a
+     section's heading and its content. */
+  --section-gap: clamp(80px, 9vw, 128px);
+  --heading-gap: clamp(40px, 4.5vw, 56px);
+
+  /* Readable body ink on the dark ground */
+  --text: #e6dcc6;
+  --text-dim: #b3a78d;
+
+  color-scheme: dark;
+  color: var(--gold);
+  background: var(--ink);
+  font-family: var(--font-display);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  background: var(--ink);
+}
+
+::selection {
+  background: var(--gold);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 1px solid var(--gold);
+  outline-offset: 4px;
+}
+
+html {
+  scrollbar-color: var(--gold-800) var(--ink);
+  scrollbar-width: thin;
+  /* Anchor jumps land below the fixed navbar. */
+  scroll-padding-top: 100px;
+}
+
+@media (max-width: 819px) {
+  :root {
+    --nav-height: 68px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+#root {
+  position: relative;
+  min-height: 100svh;
+}
+
+/* Everything the site renders sits above the fixed backdrop. */
+.page {
+  position: relative;
+  z-index: 1;
+  min-height: 100svh;
+}

@@ -1,0 +1,22 @@
+.section {
+  position: relative;
+  /* Each section brings the page gap above itself only, so gaps never double. */
+  padding: var(--section-gap) var(--gutter) 0;
+  scroll-margin-top: 40px;
+}
+
+/* A veil of ink behind the content: petals stay visible at the edges but
+   dim where people read. */
+.section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(ellipse 70% 60% at 50% 50%, rgb(6 5 5 / 0.72), rgb(6 5 5 / 0.35) 70%, transparent);
+  pointer-events: none;
+}
+
+.section__inner {
+  max-width: 1120px;
+  margin-inline: auto;
+}

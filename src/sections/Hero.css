@@ -1,0 +1,90 @@
+.hero {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  /* The page rhythm's gap below the navbar; Projects adds the same gap below. */
+  padding: calc(var(--nav-height) + var(--section-gap)) var(--gutter) 0;
+  text-align: center;
+}
+
+/* The title-screen moment: the title surfaces out of the dark, its letters
+   drawing together as it sharpens. */
+.hero__title {
+  margin: 0;
+  font-family: var(--font-display);
+  /* Sized by viewport width so the title always holds on one line. */
+  font-size: clamp(1rem, 4.2vw, 3.25rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--gold);
+  text-shadow:
+    0 1px 0 rgb(255 240 205 / 0.25),
+    0 4px 40px rgb(0 0 0 / 0.9);
+  animation: title-surface 2200ms cubic-bezier(0.16, 1, 0.3, 1) 300ms both;
+}
+
+@keyframes title-surface {
+  from {
+    opacity: 0;
+    filter: blur(14px);
+    letter-spacing: 0.2em;
+  }
+}
+
+.hero__rule {
+  width: min(100%, 640px);
+  margin-top: clamp(24px, 3.2vw, 36px);
+  animation: hero-rule 1600ms cubic-bezier(0.16, 1, 0.3, 1) 1100ms both;
+}
+
+@keyframes hero-rule {
+  from {
+    opacity: 0;
+    transform: scaleX(0.2);
+  }
+}
+
+.hero__pitch {
+  margin: clamp(24px, 3.2vw, 32px) 0 0;
+  font-family: var(--font-body);
+  font-size: clamp(1.15rem, 2.2vw, 1.4rem);
+  line-height: 1.5;
+  color: var(--text);
+  text-wrap: balance;
+  text-shadow: 0 1px 18px rgb(0 0 0 / 0.95);
+}
+
+/* Each sentence holds its own line; on narrow phones a sentence may wrap
+   rather than overflow. */
+.hero__pitch-line {
+  display: block;
+}
+
+@media (min-width: 640px) {
+  .hero__pitch-line {
+    white-space: nowrap;
+  }
+}
+
+.hero__pitch {
+  animation: hero-rise 1200ms cubic-bezier(0.16, 1, 0.3, 1) 1350ms both;
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__title,
+  .hero__rule,
+  .hero__pitch {
+    animation: none;
+  }
+}
